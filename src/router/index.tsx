@@ -1,14 +1,15 @@
-import { createBrowserRouter } from "react-router-dom";
-import { Board } from "../pages/board";
+import { createBrowserRouter } from 'react-router-dom';
+import { BoardPage } from '../pages/board';
 
+const routes = [
+    {
+        path: '/',
+        element: <div>home</div>,
+    },
+    {
+        path: 'board',
+        element: <BoardPage />,
+    },
+];
 
-const routes = [{
-    path: '/',
-    element: <div>home</div>
-}, {
-    path: 'board',
-    element: <Board />
-}]
-
-
-export const router = createBrowserRouter(routes) 
+export const router = createBrowserRouter(routes);

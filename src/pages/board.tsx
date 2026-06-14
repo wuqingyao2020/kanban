@@ -1,18 +1,23 @@
 import { useKanban } from '../stores/useKanban';
 import { Button } from '../components/ui/button';
+import { Board } from '../components/board';
 
-export const Board = () => {
+export const BoardPage = () => {
     const { boards, createBoard } = useKanban();
     return (
-        <div className="bg-gray-100 min-h-screen p-4">
-            {boards.map((board) => (
-                <div key={board.id}>{board.title}</div>
-            ))}
+        <div>
+            <Board />
             <Button
                 variant="destructive"
-                onClick={() => createBoard({ id: Date.now().toString(), title: '新看板' })}
+                onClick={() =>
+                    createBoard({
+                        groupId: `${boards.length + 1}`,
+                        groupName: `看板${boards.length + 1}`,
+                        tasks: [],
+                    })
+                }
             >
-                创建看板
+                创建分组
             </Button>
         </div>
     );
